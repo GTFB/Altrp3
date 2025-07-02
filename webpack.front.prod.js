@@ -11,7 +11,7 @@ module.exports ={
     'h-altrp': "./resources/modules/front-app/src/h-altrp",
     //'lib-altrp': "./resources/modules/front-app/src/js/libs/altrp",
   },
-  // devtool: 'source-map',
+   devtool: 'source-map',
   module: {
     rules: [
       {

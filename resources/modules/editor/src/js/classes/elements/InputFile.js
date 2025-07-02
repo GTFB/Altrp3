@@ -134,6 +134,11 @@ class InputFile extends BaseElement {
       locked:true,
       label: 'Custom Url'
     });
+    this.addControl('delete_prevent', {
+      type: CONTROLLER_SWITCHER,
+      locked:true,
+      label: 'Prevent Delete After Change'
+    });
 
     this.endControlSection();
 

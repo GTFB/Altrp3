@@ -21,6 +21,15 @@ export default  class DispatchCustomizerEvent {
 
     await next()
 
+    /**
+     * Call Customizer after event
+     */
+    Customizer.callCustomEvents(`altrp_after_request_${httpContext.request.url()}`, {
+      httpContext
+    }).catch(e=>{
+      console.error(e)
+    })
+
   }
 }
 

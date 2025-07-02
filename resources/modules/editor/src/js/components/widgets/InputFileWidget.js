@@ -327,9 +327,9 @@ class InputFileWidget extends Component {
    */
   onChange = async (e) => {
     this.setState(state => ({...state, notActive: true}))
-    const {filesStorage} = this.state;
+    const {filesStorage, settings} = this.state;
     try {
-      if (_.isArray(filesStorage)) {
+      if (_.isArray(filesStorage) && ! settings.delete_prevent) {
         await Promise.all(filesStorage.map(async file => (await file.deleteFileFromStorage())))
       }
     } catch (e) {

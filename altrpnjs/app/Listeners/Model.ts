@@ -7,7 +7,7 @@ export default class Model {
   //   model.id
   // }
   public async updated(model: ORMModel){
-    console.log(await exec(`node ${base_path('ace')} generator:model --id=${model.id}`))
-    console.log(await exec(`node ${base_path('ace')} generator:router`))
+    console.log(await exec(`node  --no-deprecation  ${base_path('ace')} generator:model --id=${model.id}`))
+    console.log(await exec(`node  --no-deprecation  ${base_path('ace')} generator:router`))
   }
 }

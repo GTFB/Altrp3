@@ -153,8 +153,10 @@ Route.get('/data/current-user', async (httpContext: HttpContextContract) => {
   response.header('Content-Type', 'application/javascript')
   let user = auth.user
   if (!user) {
+    let res:any = {is_guest: true}
+    res = (await (require("../../app/Models/Customizer").default).callCustomEvents("__altrp_get_user", {user: res, httpContext})).user
     return response.send(`
-window.current_user = ${JSON.stringify({is_guest: true})}
+window.current_user = ${JSON.stringify(res)}
   `);
   }
 

@@ -563,8 +563,9 @@ class InputTextCommonWidget extends Component {
     const errorStateClass = errorState ? 'state-error' : ''
 
     const placeholder = replaceContentWithData(this.state.settings.content_placeholder, this.props.element.getCardModel()?.getData() || {})
+    let valueCssClass = value ? ' altrp-not-null-value ' : ''
     let input = (
-      <div className={"altrp-input-wrapper " + errorStateClass + (this.state.settings.position_css_classes || "")}
+      <div className={"altrp-input-wrapper " + valueCssClass + errorStateClass + (this.state.settings.position_css_classes || "")}
            id={this.state.settings.position_css_id}>
         <AltrpInput
           type={this.state.settings.content_type === 'password' ? (this.state.showPassword ? "text" : "password") : this.state.settings.content_type}

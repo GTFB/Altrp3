@@ -74,6 +74,10 @@ const fieldTypeOptions = [
     value: 'binary',
     label: 'Binary'
   },
+  {
+    value: 'tsvector',
+    label: 'Tsvector'
+  },
 ];
 const attributeOptions = [
 

@@ -122,7 +122,7 @@ export default class Menu extends BaseModel {
     pages = _.chunk(pages, 3)
 
     for(let pageIds of pages){
-        await exec(`node ${base_path('ace')} generator:page --id=${pageIds}`)
+        await exec(`node  --no-deprecation  ${base_path('ace')} generator:page --id=${pageIds}`)
 
     }
 

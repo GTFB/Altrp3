@@ -1,13 +1,15 @@
-__selector__.params-<%column_name%>-desc [attr*="altrp-btn-icon"] {
-  display: block;
-  transform: rotate(180deg);
+__selector__ .altrp-column.altrp-column-priority.altrp-background-image-columns {
+  background-position-x: 550px !important;
 }
 
-__selector__.params-<%column_name%>-asc [attr*="altrp-btn-icon"] {
-  display: block;
+@media (max-width: 1024px) {
+  __selector__ .altrp-column.altrp-column-priority.altrp-background-image-columns {
+    background-position-x: 300px !important;
+  }
 }
 
-__selector__ [attr*="altrp-btn-icon"] {
-  display: none;
-  transition-duratiom: 0.2s;
+@media (max-width: 450px) {
+  __selector__ .altrp-column.altrp-column-priority.altrp-background-image-columns {
+    background-position-x: -20px !important;
+  }
 }

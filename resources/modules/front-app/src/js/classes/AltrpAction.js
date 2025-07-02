@@ -1339,13 +1339,14 @@ class AltrpAction extends AltrpModel {
     let code = this.getProperty('code');
     try {
       let actionResult = {success: true}
-      code = replaceContentWithData(code, this.getCurrentModel().getData())
+        code = replaceContentWithData(code, this.getCurrentModel().getData())
+      const pathToSave = this.getProperty('path_to_save')
       const evaluateResult = eval(code);
       if (_.isFunction(evaluateResult)) {
-        await evaluateResult()
+        pathToSave ? setDataByPath(pathToSave, await evaluateResult()) : await evaluateResult()
       }
       if (evaluateResult instanceof Promise) {
-        await evaluateResult
+        pathToSave ? setDataByPath(pathToSave, await evaluateResult) : await evaluateResult
       }
       return actionResult;
     } catch (error) {

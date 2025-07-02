@@ -7,6 +7,7 @@ import Database from "@ioc:Adonis/Lucid/Database";
 import Env from "@ioc:Adonis/Core/Env";
 import {DateTime} from "luxon";
 import Event from "@ioc:Adonis/Core/Event";
+import _ from "lodash";
 
 
 export default class Column extends BaseModel {
@@ -260,16 +261,24 @@ decorate([
             type = 'text'
             size = 'longtext'
           }
-          let query = table[type](columnData.name, size)
-          if(columnData.type === 'bigInteger' &&  columnData.attribute === 'unsigned'){
-            query.unsigned()
+          let query
+
+          if(_.isFunction(table[type])){
+            query = table[type](columnData.name, size)
+
+            if(columnData.type === 'bigInteger' &&  columnData.attribute === 'unsigned'){
+              query.unsigned()
+            }
+            if(columnData.unique){
+              query.unique()
+              query.notNullable()
+            }
+          } else {
+            query = table.specificType(columnData.name, type);
           }
+
           if(columnData.default){
             query.default(columnData.default)
-          }
-          if(columnData.unique){
-            query.unique()
-            query.notNullable()
           }
         })
 

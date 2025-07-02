@@ -737,9 +737,9 @@ export default class Model extends BaseModel {
         await modelData.generateUUID()
       } catch (e) {
         console.error(e)
-        await exec(`node ${base_path('ace')} generator:model --delete --id=${modelData.id}`)
+        await exec(`node  --no-deprecation  ${base_path('ace')} generator:model --delete --id=${modelData.id}`)
         await modelData.delete()
-        await exec(`node ${base_path('ace')} generator:router`)
+        await exec(`node  --no-deprecation  ${base_path('ace')} generator:router`)
         await Promise.all(sources.map(s => s.delete()))
         await controller.delete()
         await Column.query().where('table_id', table.id).delete()
@@ -880,7 +880,7 @@ export default class Model extends BaseModel {
     }
     try {
 
-      await exec(`node ${base_path('ace')} generator:model --delete --id=${model.id}`)
+      await exec(`node  --no-deprecation  ${base_path('ace')} generator:model --delete --id=${model.id}`)
       await exec(`node ${base_path('ace')} generator:router`)
     } catch (e) {
       console.error(e)

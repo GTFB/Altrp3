@@ -896,6 +896,7 @@ class InputSelectWidget extends Component {
     let label = null;
     const settings = this.props.element.getSettings();
     let value = this.getCurrentLabel();
+    let valueCssClass = this.getValue() ? ' altrp-not-null-value ' : ''
 
     const fullWidth = element.getLockedSettings("full_width")
     this.popoverProps.onOpening = (e) => {
@@ -960,7 +961,7 @@ class InputSelectWidget extends Component {
     if (content_label || label_icon) {
       label = (
         <div
-          className={"altrp-field-label-container " + classLabel}
+          className={"altrp-field-label-container " + classLabel }
           style={styleLabel}
         >
           <label
@@ -1079,7 +1080,7 @@ class InputSelectWidget extends Component {
     return (
       <AltrpFieldContainer
         settings={settings}
-        className={"altrp-field-container "}
+        className={"altrp-field-container " + valueCssClass}
       >
         {content_label_position_type === "top" ? label : ""}
         {content_label_position_type === "left" ? label : ""}

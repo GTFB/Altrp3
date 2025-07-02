@@ -200,7 +200,12 @@ function scrollSharp(){
     scroller = window;
   }
   if (element) {
-    scrollToElement(scroller, element, 0);
+    import( /* webpackChunkName: 'delay' */"./js/functions/delay").then(delay=>{
+      return delay.default(500)
+  }).then(()=>{
+      scrollToElement(scroller, element, 2);
+
+    })
   }
 }
 

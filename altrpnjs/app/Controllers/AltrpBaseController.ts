@@ -7,7 +7,7 @@ import Model from "App/Models/Model";
 import app_path from "../../helpers/path/app_path";
 import isProd from "../../helpers/isProd";
 import Source from "App/Models/Source";
-import fetch from 'node-fetch';
+import axios from 'axios';
 import User from "App/Models/User";
 import Notification from "App/Services/Notification";
 import Customizer from "App/Models/Customizer";
@@ -74,16 +74,16 @@ export default class AltrpBaseController {
 
       const basename = request.protocol() + "://" + request.host();
 
-      const response = await fetch(basename + "/ajax/models" + url, {
-        method: method,
-        body: data,
+      const response = await axios(basename + "/ajax/models" + url, {
+         method,
+         data,
         headers: {
           ...request.headers(),
           ...headers
         }
       })
 
-      return await response.json()
+      return response.data
     } else {
       return {
         success: false,

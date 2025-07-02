@@ -111,7 +111,7 @@ export default class AdminController {
 
     const id = request.input('id')
 
-    console.log(`result of generator:template ${id ? `--id=${id}` : ''}`,await exec(`node ${base_path('ace')} generator:template ${id ? `--id=${id}` : ''}`))
+    console.log(`result of generator:template ${id ? `--id=${id}` : ''}`,await exec(`node  --no-deprecation  ${base_path('ace')} generator:template ${id ? `--id=${id}` : ''}`))
 
     console.info('Templates Upgraded')
   }
@@ -215,7 +215,7 @@ export default class AdminController {
       console.log('GlobalStyle.updateCssFile success')
     })
 
-    console.log(`result of generator: page ${id ? `--id=${id}` : ''}: `, await exec(`node ${base_path('ace')} generator:page ${id ? `--id=${id}` : ''}`))
+    console.log(`result of generator: page ${id ? `--id=${id}` : ''}: `, await exec(`node  --no-deprecation  ${base_path('ace')} generator:page ${id ? `--id=${id}` : ''}`))
 
     //console.info('Pages Upgraded')
   }
@@ -229,8 +229,8 @@ export default class AdminController {
       await Model.createDefaultCustomizers(model.toJSON(), model)
     }
     console.info('Upgraded Default Models Robotizers')
-    console.log(`result of generator:model`,await exec(`node ${base_path('ace')} generator:model`))
-    console.log(`result of generator:router`,await exec(`node ${base_path('ace')} generator:router`))
+    console.log(`result of generator:model`,await exec(`node  --no-deprecation  ${base_path('ace')} generator:model`))
+    console.log(`result of generator:router`,await exec(`node  --no-deprecation  ${base_path('ace')} generator:router`))
 
     console.info('Models Upgraded')
   }
@@ -246,7 +246,7 @@ export default class AdminController {
     // await listenerGenerator.hookPages()
      await listenerGenerator.hookListeners()
 
-    console.log(`resul of generator:listener`, await exec(`node ${base_path('ace')} generator:listener`))
+    console.log(`resul of generator:listener`, await exec(`node  --no-deprecation  ${base_path('ace')} generator:listener`))
 
     console.info('Listeners Upgraded')
   }
@@ -254,7 +254,7 @@ export default class AdminController {
   private static async upgradeCRUDs() {
     console.info('Upgrading CRUDs')
 
-    console.log(`resul of generator:crud`, await exec(`node ${base_path('ace')} generator:crud`))
+    console.log(`resul of generator:crud`, await exec(`node  --no-deprecation  ${base_path('ace')} generator:crud`))
 
     console.info('CRUDs Upgraded')
   }

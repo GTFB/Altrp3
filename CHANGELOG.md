@@ -1,7 +1,7 @@
 # ALTRP
 
 ## Changelog
-### test version build 218
+### test version build 228t
 
 
 ### 1.4.9
@@ -11,6 +11,7 @@
 * Add Override Main Page Text Setting for `Breadcrumbs` Widget
 * Add Themes for Styling
 * Add Permissions Support
+* Add `tsvector` Columns Type
 * Add `Helper` Robotizer Type
 * Add Language Switch Action and Database Table for Internationalization
 * Add `Event` Node for Robotizers

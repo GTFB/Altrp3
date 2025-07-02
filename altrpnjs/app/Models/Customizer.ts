@@ -436,7 +436,7 @@ export default class Customizer extends BaseModel {
     console.log('customizer ' + this.name + ' was invoked (' + this.settings.repeat_count + ' times left)')
 
     try {
-      const result = await exec(`node ${base_path('ace')} customizer:schedule ${this.id.toString()}`)
+      const result = await exec(`node --no-deprecation ${base_path('ace')} customizer:schedule ${this.id.toString()}`)
 
       if (result) {
         cronLog = result
@@ -673,7 +673,7 @@ export default class Customizer extends BaseModel {
       // })
     }
     if(_.isArray(listenerImports[eventName])){
-      for(const listenerClass of listenerImports[eventName]){
+      for(const listenerClass of _.orderBy(listenerImports[eventName])){
         const instance = new listenerClass
         try {
           data = (await instance.run(eventName, data)) || data

@@ -23,7 +23,7 @@ export default function AltrpImage(props: any, ) {
     svg = svg.slice(0, endSvgTag).slice(startSvgTag);
     return `<svg xmlns="http://www.w3.org/2000/" class="altrp-image" ${objectToAttributesString(_props)}>${svg}</svg>`
   }
-  let src:any = _.get(settings, 'content_media.url')
+  let src:any = _.get(settings, 'content_media.url') || settings.raw_url
   let webpUrlEnable = false
   let webpUrl
   if (src) {

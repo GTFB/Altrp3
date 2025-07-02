@@ -865,7 +865,7 @@ export default class ModelsController {
         model.settings.static_props = static_props
         await model.save()
         let data = static_props.find(i => i.prop_name === prop_name)?.prop_value || null
-         exec(`node ${base_path('ace')} generator:model`).catch(e=>{
+         exec(`node  --no-deprecation  ${base_path('ace')} generator:model`).catch(e=>{
            console.error(e)
          })
 

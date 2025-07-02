@@ -81,6 +81,10 @@ const fieldTypeOptions = [
     value: 'point',
     label: 'Point'
   },
+  {
+    value: 'tsvector',
+    label: 'Tsvector'
+  },
 ];
 
 // const fieldTypeOptions = [

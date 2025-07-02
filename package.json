@@ -12,6 +12,7 @@
         "reports-start": "webpack-dev-server --config webpack.reports.dev.js",
         "ts-compile": "tsc",
         "front-build": "webpack --config webpack.front.prod.js",
+        "front-build:maps": "webpack --config webpack.front.prod.js --devtool source-map",
         "editor-build": "webpack --config webpack.editor.prod.js",
         "server-build": "webpack --config webpack.server.js",
         "adonis-ssr-build": "webpack --config webpack.server-adonis.js",
@@ -22,6 +23,7 @@
         "pack": "npm run server-build && npm run front-build && npm run editor-build && npm run admin-build && npm run customizer-build  && gulp pack",
         "only-build": "npm run server-build && npm run front-build && npm run editor-build && npm run admin-build && npm run customizer-build ",
         "only-build-for-node": "npm run front-build && npm run editor-build && npm run admin-build && npm run customizer-build ",
+        "only-build-for-node:maps": "npm run front-build:maps && npm run editor-build && npm run admin-build && npm run customizer-build ",
         "packTest": "npm run server-build && npm run front-build && npm run editor-build && npm run admin-build  && npm run customizer-build && gulp packTest",
         "only-pack": "gulp pack",
         "gulp-pack-test": "gulp packTest",
@@ -29,6 +31,7 @@
         "reports:move": "mv -f resources/modules/altrp-reports/build public/modules/reports",
         "server:start": "node server-dist/index.js",
         "build-pack-js-server": "npm run only-build-for-node && node  --max-old-space-size=8144 ./altrpnjs/ace build --production && gulp packJS",
+        "build-pack-js-server:maps": "npm run only-build-for-node:maps && node  --max-old-space-size=8144 ./altrpnjs/ace build --production && gulp packJS",
         "pack-js-server": "node  --max-old-space-size=8144 ./altrpnjs/ace build --production && gulp packJS",
         "install-packages-altrp-js-build": "npm ci --production --prefix ./altrpnjs/build",
         "docs": "jsdoc resources/modules -r"

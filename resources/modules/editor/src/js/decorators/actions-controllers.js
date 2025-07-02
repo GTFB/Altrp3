@@ -814,6 +814,17 @@ export function actionsControllers(
     },
     locked: true,
   });
+  actionsRepeater.addControl('path_to_save', {
+    type: CONTROLLER_TEXTAREA,
+    label: 'Path to Save',
+    responsive: false,
+    dynamic: false,
+    description: 'altrppagestate.alias',
+    conditions: {
+      type: ['custom_code']
+    },
+    locked: true,
+  });
 
   actionsRepeater.addControl('data', {
     type: CONTROLLER_TEXTAREA,
