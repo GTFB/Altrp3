@@ -56,11 +56,28 @@ class FrontElementsFabric {
     if(! element){
       return null;
     }
-    let clonedElement = _.cloneDeep(element);
-    // console.log(element.idForAction);
-    delete clonedElement.idForAction;
-    this.updateParents(clonedElement);
-    return clonedElement
+    try{
+
+      const component = element.component
+      const wrapper = element.wrapper
+
+      delete element.component
+      delete element.wrapper
+
+
+      let clonedElement = _.cloneDeep(element);
+      // console.log(element.idForAction);
+      delete clonedElement.idForAction;
+      clonedElement.component = component
+      clonedElement.wrapper = wrapper
+      element.component = component
+      element.wrapper = wrapper
+      this.updateParents(clonedElement);
+      return clonedElement
+    }catch (e) {
+      console.log(element)
+      throw e
+    }
   }
 
   /**

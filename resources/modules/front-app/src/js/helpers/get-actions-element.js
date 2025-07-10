@@ -2,6 +2,7 @@ import elementSearchForAction from "./element-search-for-action";
 import {v4} from "uuid";
 import mbParseJSON from "../functions/mb-parse-JSON";
 import AltrpModel from "../../../../editor/src/js/classes/AltrpModel";
+import {params} from "compare-versions";
 
 const ACTIONS_CACHE = (window.altrp.ACTIONS_CACHE = window.altrp.ACTIONS_CACHE || {})
 /**
@@ -18,7 +19,6 @@ export default function getActionsElement(element,
                                           actionPrefix){
   let _element = element;
   let actions = null;
-
   const nodeWithAltrpModel = element.closest('[data-altrp-model]')
   let model = {}
   if(nodeWithAltrpModel){
@@ -31,7 +31,6 @@ export default function getActionsElement(element,
   } else {
     while ((_element = _element?.closest(`[${attribute}]`))){
       const _el = elementSearchForAction(_element?.getAttribute(attribute))
-
       if(_el && ! _.isEmpty(_el.getSettings(settingName))){
         actions = _el.getSettings(settingName)
         _element = _el

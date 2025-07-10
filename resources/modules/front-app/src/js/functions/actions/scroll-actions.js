@@ -12,6 +12,7 @@ if (bottomAppearElements.length || topAppearElements.length) {
 function scrollActions(e) {
 
   const bottomAppearElements = document.querySelectorAll('[data-altrp-wrapper-appear-bottom-actions]');
+
   _.each(bottomAppearElements,
     el => {
       if (!window.actionsManager) {
