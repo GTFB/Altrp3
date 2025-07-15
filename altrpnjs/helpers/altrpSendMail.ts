@@ -43,6 +43,9 @@ export default async function altrpSendMail(
       driver: "smtp",
       host,
       port,
+      tls: {
+        rejectUnauthorized: false
+      },
       auth: {
         user,
         pass,
