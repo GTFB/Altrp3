@@ -22,7 +22,7 @@
   "dependencies": {
     "-": "^0.0.1",
     "@adonisjs/auth": "^8.2.3",
-    "@adonisjs/core": "^5.4.2",
+    "@adonisjs/core": "^7.3.1",
     "@adonisjs/lucid": "^18.3.0",
     "@adonisjs/mail": "^7.2.5",
     "@adonisjs/repl": "^3.1.7",
